@@ -1,7 +1,16 @@
 ﻿@inject LocalizationService Loc
+@inject IHttpContextAccessor Ctx
+
+@{
+    var theme = Ctx.HttpContext?.Request.Cookies["portfolio-theme"];
+    if (theme is not ("light" or "dark"))
+    {
+        theme = "dark";
+    }
+}
 
 <!DOCTYPE html>
-<html lang="@Loc.CurrentCulture" data-theme="dark" data-bs-theme="dark">
+<html lang="@Loc.CurrentCulture" data-theme="@theme" data-bs-theme="@theme">
 
 <head>
     <meta charset="utf-8" />
@@ -18,6 +27,7 @@
                 var root = document.documentElement;
                 root.setAttribute('data-theme', t);
                 root.setAttribute('data-bs-theme', t);
+                document.cookie = 'portfolio-theme=' + t + '; path=/; max-age=31536000; samesite=lax';
             } catch (e) { /* keep defaults */ }
         })();
     </script>

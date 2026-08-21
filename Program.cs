@@ -20,6 +20,7 @@ builder.Services.AddRequestLocalization(options =>
     options.RequestCultureProviders = [new CookieRequestCultureProvider()];
 });
 
+builder.Services.AddHttpContextAccessor();
 builder.Services.AddSingleton<ProfileService>();
 builder.Services.AddScoped<LocalizationService>();
 
