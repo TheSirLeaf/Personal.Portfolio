@@ -1,0 +1,12 @@
+{
+  "name": "TheSirLeaf",
+  "headline": "Desenvolvedor de Software",
+  "summary": "Bem-vindo ao meu portfólio! Aqui você encontra meus projetos, habilidades e um pouco da minha trajetória profissional. Edite este texto em Data/profile.pt-BR.json.",
+  "avatarUrl": "/images/avatar.svg",
+  "location": "Brasil",
+  "socials": [
+    { "platform": "GitHub", "url": "https://github.com/TheSirLeaf" },
+    { "platform": "LinkedIn", "url": "https://www.linkedin.com/in/seu-perfil" },
+    { "platform": "Email", "url": "mailto:seu-email@example.com" }
+  ]
+}

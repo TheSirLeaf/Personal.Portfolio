@@ -1,0 +1,21 @@
+@page "/contact"
+@inject LocalizationService Loc
+@inject ProfileService Profiles
+
+<PageTitle>TheSirLeaf — @Loc.T("nav.contact")</PageTitle>
+
+@{
+    var profile = Profiles.Get(Loc.CurrentCulture);
+}
+
+<section class="page-panel glass">
+    <h1 class="section-title">@Loc.T("contact.title")</h1>
+    <p class="section-subtitle">@Loc.T("contact.subtitle")</p>
+    <div class="soon-box">@Loc.T("contact.soon")</div>
+    <div class="social-row">
+        @foreach (var social in profile.Socials)
+        {
+            <a class="btn-glass" href="@social.Url" target="_blank" rel="noopener">@social.Platform</a>
+        }
+    </div>
+</section>

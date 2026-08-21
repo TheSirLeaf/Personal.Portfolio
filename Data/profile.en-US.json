@@ -1,0 +1,12 @@
+{
+  "name": "TheSirLeaf",
+  "headline": "Software Developer",
+  "summary": "Welcome to my portfolio! Here you will find my projects, skills and a bit of my professional journey. Edit this text in Data/profile.en-US.json.",
+  "avatarUrl": "/images/avatar.svg",
+  "location": "Brazil",
+  "socials": [
+    { "platform": "GitHub", "url": "https://github.com/TheSirLeaf" },
+    { "platform": "LinkedIn", "url": "https://www.linkedin.com/in/your-profile" },
+    { "platform": "Email", "url": "mailto:your-email@example.com" }
+  ]
+}

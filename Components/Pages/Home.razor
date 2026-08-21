@@ -1,7 +1,53 @@
 ﻿@page "/"
+@inject LocalizationService Loc
+@inject ProfileService Profiles
 
-<PageTitle>Home</PageTitle>
+<PageTitle>@Profiles.Get(Loc.CurrentCulture).Name — @Loc.T("nav.home")</PageTitle>
 
-<h1>Hello, world!</h1>
+<section class="hero glass">
+    <div class="hero-content">
+        <span class="hero-badge chip">
+            <span class="chip-dot"></span>
+            @Loc.T("hero.badge")
+        </span>
 
-Welcome to your new app.
+        <h1 class="hero-title">
+            @Loc.T("hero.greeting") <span class="text-gradient">@profile.Name</span>
+        </h1>
+
+        <p class="hero-headline">@profile.Headline</p>
+        <p class="hero-summary">@profile.Summary</p>
+
+        <div class="hero-ctas">
+            <a class="btn-glass-primary" href="projects">
+                @Loc.T("hero.cta.projects")
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+            </a>
+            <a class="btn-glass" href="contact">@Loc.T("hero.cta.contact")</a>
+        </div>
+
+        <div class="hero-meta">
+            <span class="chip">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                @Loc.T("hero.location"): @profile.Location
+            </span>
+            @foreach (var social in profile.Socials)
+            {
+                <a class="chip" href="@social.Url" target="_blank" rel="noopener">@social.Platform</a>
+            }
+        </div>
+    </div>
+
+    <figure class="hero-figure">
+        <div class="avatar-frame">
+            <span class="avatar-halo" aria-hidden="true"></span>
+            <img src="@profile.AvatarUrl" alt="@profile.Name" />
+        </div>
+        <span class="float-chip chip fc-1">C# · .NET</span>
+        <span class="float-chip chip fc-2">Blazor</span>
+    </figure>
+</section>
+
+@code {
+    private ProfileData profile => Profiles.Get(Loc.CurrentCulture);
+}

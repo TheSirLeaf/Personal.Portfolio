@@ -1,0 +1,35 @@
+{
+  "nav.home": "Início",
+  "nav.projects": "Projetos",
+  "nav.about": "Sobre",
+  "nav.contact": "Contato",
+
+  "theme.toggle": "Alternar tema",
+  "lang.toggle": "Alternar idioma",
+
+  "hero.badge": "Disponível para novos projetos",
+  "hero.greeting": "Olá, eu sou o",
+  "hero.cta.projects": "Ver projetos",
+  "hero.cta.contact": "Entrar em contato",
+  "hero.location": "Localização",
+  "hero.stack.title": "Stack principal",
+
+  "projects.title": "Projetos",
+  "projects.subtitle": "Meus repositórios públicos, direto do GitHub.",
+  "projects.soon": "Em construção — em breve esta seção listará meus repositórios automaticamente via API do GitHub.",
+
+  "about.title": "Sobre mim",
+  "about.subtitle": "Trajetória profissional, formação e habilidades.",
+  "about.soon": "Em construção — esta seção será alimentada pelos meus dados profissionais (Data/profile.json).",
+
+  "contact.title": "Contato",
+  "contact.subtitle": "Vamos conversar? Escolha o melhor canal:",
+  "contact.soon": "Em construção — por enquanto, use os links abaixo.",
+
+  "notfound.title": "Página não encontrada",
+  "notfound.text": "O conteúdo que você procura não existe ou foi movido.",
+  "notfound.back": "Voltar ao início",
+
+  "footer.built": "Feito com Blazor e .NET",
+  "footer.source": "Código-fonte"
+}

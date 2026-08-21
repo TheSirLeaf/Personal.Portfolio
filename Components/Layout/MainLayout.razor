@@ -1,20 +1,25 @@
 ﻿@inherits LayoutComponentBase
+@inject LocalizationService Loc
+@inject ProfileService Profiles
 
-<div class="page">
-    <div class="sidebar">
-        <NavMenu />
-    </div>
-
-    <main>
-        <div class="top-row px-4">
-            <a href="https://learn.microsoft.com/aspnet/core/" target="_blank">About</a>
-        </div>
-
-        <article class="content px-4">
-            @Body
-        </article>
-    </main>
+<div class="orbs" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
 </div>
+
+<NavMenu />
+
+<main class="site-main">
+    @Body
+</main>
+
+<footer class="site-footer">
+    <span>© @DateTime.Now.Year @Profiles.Get(Loc.CurrentCulture) · @Loc.T("footer.built")</span>
+    <a href="https://github.com/TheSirLeaf/Personal.Portfolio" target="_blank" rel="noopener">
+        @Loc.T("footer.source")
+    </a>
+</footer>
 
 <div id="blazor-error-ui" data-nosnippet>
     An unhandled error has occurred.
